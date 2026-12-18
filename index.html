@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accessible enterprise dashboard built with semantic HTML5.">
+  <title>TaskFlow | Accessible Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="TaskFlow home">TaskFlow</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <ul><li><a href="#overview" aria-current="page">Overview</a></li><li><a href="#projects">Projects</a></li><li><a href="#team">Team</a></li></ul>
+    </nav>
+    <div class="user-menu"><span class="user-avatar" aria-hidden="true">SJ</span><span>Suganantham J</span></div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Dashboard sidebar">
+      <h2>Workspace</h2>
+      <nav aria-label="Workspace navigation">
+        <ul><li><a href="#overview" aria-current="page">Dashboard</a></li><li><a href="#projects">Projects</a></li><li><a href="#team">Team members</a></li><li><a href="#settings">Settings</a></li></ul>
+      </nav>
+      <section class="sidebar-help" aria-labelledby="help-heading"><h2 id="help-heading">Need help?</h2><p>Visit the help centre for guidance.</p><a href="#help">Help centre</a></section>
+    </aside>
+    <main id="main-content" tabindex="-1">
+      <section id="overview" aria-labelledby="page-title">
+        <div class="page-heading"><div><p class="eyebrow">WORKSPACE / OVERVIEW</p><h1 id="page-title">Dashboard overview</h1><p class="muted">A clear view of your team's current work.</p></div><button class="button button-primary" type="button" data-open-dialog="new-project-dialog">Create project</button></div>
+        <div class="stats-grid" aria-label="Workspace summary">
+          <article class="stat-card"><h2>Active projects</h2><p class="stat-value">08</p><p class="muted">Across your workspace</p></article>
+          <article class="stat-card"><h2>Tasks completed</h2><p class="stat-value">124</p><p class="muted">This month</p></article>
+          <article class="stat-card"><h2>Team members</h2><p class="stat-value">12</p><p class="muted">Currently active</p></article>
+        </div>
+      </section>
+      <section id="projects" class="content-section" aria-labelledby="projects-title">
+        <div class="section-heading"><div><h2 id="projects-title">Recent projects</h2><p class="muted">Project status and ownership.</p></div></div>
+        <div class="table-wrap" role="region" aria-label="Recent projects table" tabindex="0">
+          <table>
+            <caption class="visually-hidden">Recent projects, their owners, status and due dates</caption>
+            <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Due date</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Website redesign</th><td>Arun Kumar</td><td><span class="status status-progress">In progress</span></td><td><time datetime="2026-12-22">22 Dec 2026</time></td></tr>
+              <tr><th scope="row">Mobile application</th><td>Priya S</td><td><span class="status status-review">In review</span></td><td><time datetime="2026-12-28">28 Dec 2026</time></td></tr>
+              <tr><th scope="row">Customer research</th><td>Rahul M</td><td><span class="status status-done">Completed</span></td><td><time datetime="2026-12-15">15 Dec 2026</time></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="team" class="content-section" aria-labelledby="team-title">
+        <h2 id="team-title">Team directory</h2>
+        <div class="team-grid">
+          <article class="team-card"><h3>Arun Kumar</h3><p class="muted">Frontend developer</p><a href="mailto:arun@example.com">arun@example.com</a></article>
+          <article class="team-card"><h3>Priya S</h3><p class="muted">UI designer</p><a href="mailto:priya@example.com">priya@example.com</a></article>
+          <article class="team-card"><h3>Rahul M</h3><p class="muted">Backend developer</p><a href="mailto:rahul@example.com">rahul@example.com</a></article>
+        </div>
+      </section>
+      <section id="settings" class="content-section" aria-labelledby="settings-title">
+        <h2 id="settings-title">Workspace settings</h2>
+        <form id="settings-form" class="form-card">
+          <fieldset><legend>Profile information</legend>
+            <div class="form-field"><label for="full-name">Full name</label><input id="full-name" name="fullName" type="text" autocomplete="name" required minlength="2" value="Suganantham J"><small id="name-help">Enter the name shown to your team.</small></div>
+            <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required value="student@example.com"></div>
+            <div class="form-field"><label for="role">Role</label><select id="role" name="role" required><option value="">Choose a role</option><option selected>Student developer</option><option>Designer</option><option>Project manager</option></select></div>
+            <div class="form-field"><label for="message">Short introduction</label><textarea id="message" name="message" rows="4" maxlength="300" aria-describedby="message-help"></textarea><small id="message-help">Maximum 300 characters.</small></div>
+            <label class="checkbox-field"><input type="checkbox" name="updates"> Send me project updates by email</label>
+          </fieldset>
+          <button class="button button-primary" type="submit">Save settings</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+  <footer class="site-footer"><p>&copy; 2026 TaskFlow Workspace. Built with semantic HTML5.</p><nav aria-label="Footer navigation"><a href="#help">Help</a><a href="#settings">Privacy settings</a></nav></footer>
+
+  <dialog id="new-project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <form method="dialog" class="dialog-content">
+      <div class="dialog-heading"><h2 id="dialog-title">Create a project</h2><button class="icon-button" value="cancel" aria-label="Close dialog">×</button></div>
+      <p id="dialog-description" class="muted">Enter a name for your new workspace project.</p>
+      <div class="form-field"><label for="project-name">Project name</label><input id="project-name" name="projectName" required minlength="2"></div>
+      <div class="dialog-actions"><button class="button button-secondary" value="cancel">Cancel</button><button class="button button-primary" id="create-project" value="default">Create</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
